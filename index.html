@@ -3,47 +3,417 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyJobsCorner - Opportunity Information</title>
+<title>My Job Corner</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071b17;color:#fff;line-height:1.6}
-main{max-width:850px;margin:40px auto;padding:20px}
-header{font-size:22px;font-weight:bold;color:#1ed760;margin-bottom:35px}
-.hero,.info{background:#102923;border:1px solid #285044;border-radius:18px;padding:30px;margin-bottom:20px}
-.tag{color:#1ed760;font-weight:bold}
-h1{font-size:38px;line-height:1.2}
-p{color:#c5d8ce}
-ul{color:#c5d8ce;padding-left:22px}
-.cta{display:inline-block;background:#1ed760;color:#062016;padding:14px 24px;text-decoration:none;border-radius:10px;font-weight:bold;margin-top:15px}
-footer{color:#b9cec5;font-size:13px;border-top:1px solid #285044;padding-top:20px}
-@media(max-width:600px){h1{font-size:30px}.hero,.info{padding:22px}}
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#080d0a;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 7%;
+background:#101914;
+border-bottom:1px solid #26392d;
+position:relative;
+z-index:2;
+}
+
+.logo{
+font-size:23px;
+font-weight:900;
+color:#1ed760;
+letter-spacing:1px;
+}
+
+nav a{
+color:#ddd;
+text-decoration:none;
+margin-left:20px;
+font-size:14px;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:100px 8%;
+min-height:490px;
+display:flex;
+align-items:center;
+background:
+radial-gradient(circle at 80% 25%,#1ed76055,transparent 35%),
+radial-gradient(circle at 15% 90%,#00a84f40,transparent 40%),
+linear-gradient(125deg,#06150c,#102d1b,#050907);
+}
+
+.hero::before{
+content:"MY JOB CORNER";
+position:absolute;
+top:35px;
+right:-20px;
+font-size:clamp(55px,12vw,140px);
+font-weight:900;
+letter-spacing:5px;
+white-space:nowrap;
+color:#ffffff08;
+transform:rotate(-8deg);
+}
+
+.hero::after{
+content:"♫  ♪  ♫  ♪  ♫  ♪";
+position:absolute;
+right:5%;
+bottom:30px;
+font-size:65px;
+letter-spacing:10px;
+color:#1ed76022;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+max-width:700px;
+}
+
+.tag{
+display:inline-block;
+padding:9px 16px;
+border:1px solid #1ed76066;
+border-radius:30px;
+color:#1ed760;
+font-size:12px;
+letter-spacing:2px;
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:clamp(38px,7vw,70px);
+line-height:1.1;
+margin-bottom:22px;
+}
+
+.hero h1 span{color:#1ed760}
+
+.hero p{
+color:#c0cec4;
+font-size:17px;
+line-height:1.8;
+max-width:550px;
+}
+
+.main-btn{
+display:inline-block;
+margin-top:30px;
+padding:16px 30px;
+background:#1ed760;
+color:#06120a;
+font-weight:bold;
+text-decoration:none;
+border-radius:30px;
+box-shadow:0 0 30px #1ed76055;
+transition:.3s;
+}
+
+.main-btn:hover{
+transform:scale(1.05);
+background:#fff;
+}
+
+.section{
+padding:65px 7%;
+}
+
+.section h2{
+font-size:30px;
+margin-bottom:12px;
+}
+
+.subtitle{
+color:#9ba99f;
+margin-bottom:35px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:23px;
+}
+
+.card{
+background:linear-gradient(145deg,#1a2b20,#101914);
+border:1px solid #294432;
+padding:27px;
+border-radius:18px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-7px);
+border-color:#1ed760;
+box-shadow:0 10px 35px #1ed76018;
+}
+
+.card-icon{
+font-size:42px;
+margin-bottom:22px;
+}
+
+.card h3{
+font-size:21px;
+margin-bottom:13px;
+}
+
+.card p{
+color:#aebbb1;
+font-size:14px;
+line-height:1.7;
+min-height:70px;
+}
+
+.card button{
+width:100%;
+padding:14px;
+margin-top:22px;
+border:0;
+border-radius:30px;
+background:#1ed760;
+font-weight:bold;
+cursor:pointer;
+color:#06120a;
+font-size:14px;
+}
+
+.card button:hover{background:white}
+
+.about{
+padding:65px 8%;
+text-align:center;
+background:#101914;
+}
+
+.about p{
+color:#aebbb1;
+max-width:650px;
+margin:18px auto;
+line-height:1.8;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#84948a;
+font-size:13px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000d;
+z-index:10;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+
+.modal-content{
+position:relative;
+background:linear-gradient(145deg,#1b3021,#0b120d);
+border:1px solid #1ed760;
+border-radius:20px;
+padding:35px;
+width:100%;
+max-width:450px;
+box-shadow:0 0 40px #1ed76022;
+}
+
+.modal-content h2{
+color:#1ed760;
+margin-bottom:20px;
+}
+
+.modal-content p{
+color:#c0cec3;
+line-height:1.8;
+margin-bottom:15px;
+}
+
+.close{
+position:absolute;
+right:20px;
+top:15px;
+font-size:28px;
+cursor:pointer;
+}
+
+.apply{
+display:block;
+text-align:center;
+padding:15px;
+background:#1ed760;
+color:#06120a;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+margin-top:22px;
+}
+
+@media(max-width:600px){
+header{padding:18px 5%}
+.logo{font-size:17px}
+nav a{font-size:11px;margin-left:9px}
+.hero{padding:80px 7%;min-height:430px}
+.hero p{font-size:15px}
+.section{padding:45px 6%}
+}
 </style>
 </head>
+
 <body>
-<main>
-<header>MyJobsCorner</header>
-<section class="hero">
-<div class="tag">OPPORTUNITY INFORMATION</div>
-<h1>Discover the MyJobsCorner Opportunity</h1>
-<p>Review the available opportunity details and eligibility requirements carefully before continuing.</p>
-<h2>Before You Continue</h2>
-<ul>
-<li>Read all offer terms and conditions.</li>
-<li>Check the eligibility and location requirements.</li>
-<li>Submit only genuine and accurate information.</li>
-<li>No employment, income or acceptance is guaranteed.</li>
-</ul>
-<a class="cta" href="YOUR_APPROVED_TRACKING_LINK" target="_blank" rel="nofollow sponsored noopener">View Opportunity Details</a>
+
+<header>
+<div class="logo">MY JOB CORNER</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#opportunities">Explore</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+
+<div class="tag">DISCOVER • EXPLORE • GROW</div>
+
+<h1>
+Discover Your Next
+<span>Opportunity.</span>
+</h1>
+
+<p>
+Welcome to My Job Corner.
+Explore exciting online opportunities,
+discover featured offers and find
+something that matches your interests.
+</p>
+
+<a href="#opportunities" class="main-btn">
+Explore Opportunities →
+</a>
+
+</div>
 </section>
-<section class="info">
-<h2>Important Information</h2>
-<p>This is an independent information page. It is not an official website of Spotify or MyJobsCorner.</p>
+
+<section class="section" id="opportunities">
+
+<h2>Featured Opportunities</h2>
+
+<p class="subtitle">
+Explore opportunities selected for you.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-icon">💼</div>
+<h3>Featured Opportunity</h3>
+<p>Discover our featured offer and explore its details.</p>
+<button onclick="openOffer(0)">View Opportunity →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">💰</div>
+<h3>Finance Offers</h3>
+<p>Explore financial service offers and their requirements.</p>
+<button onclick="openOffer(1)">View Opportunity →</button>
+</div>
+
+<div class="card">
+<div class="card-icon">🌐</div>
+<h3>Online Opportunities</h3>
+<p>Discover online services and available opportunities.</p>
+<button onclick="openOffer(2)">View Opportunity →</button>
+</div>
+
+</div>
 </section>
+
+<section class="about" id="about">
+<h2>About My Job Corner</h2>
+<p>
+My Job Corner brings different online opportunities
+and featured offers together in one place.
+Explore, read the details and choose what interests you.
+</p>
+</section>
+
 <footer>
-<p><b>Affiliate Disclosure:</b> This page may contain an affiliate link. The page owner may earn a commission from qualifying actions.</p>
-<p><b>Privacy:</b> This page does not directly collect personal information. The destination website has its own privacy policy.</p>
-<p>© 2026 MyJobsCorner</p>
+© 2026 My Job Corner. All Rights Reserved.
 </footer>
-</main>
+
+<div class="modal" id="offerModal">
+<div class="modal-content">
+
+<span class="close" onclick="closeOffer()">×</span>
+
+<h2 id="offerTitle">Opportunity Details</h2>
+
+<p id="offerDescription"></p>
+
+<p>Please review the offer details and eligibility
+requirements before continuing.</p>
+
+<a href="#" class="apply" id="applyButton">
+Explore Offer →
+</a>
+
+</div>
+</div>
+
+<script>
+
+const offers=[
+{
+title:"Featured Opportunity",
+description:"Welcome! Explore our featured opportunity and learn more about this offer.",
+link:"YOUR_FIRST_AFFILIATE_LINK"
+},
+{
+title:"Finance Offers",
+description:"Discover financial service offers. Review eligibility and terms before applying.",
+link:"YOUR_SECOND_AFFILIATE_LINK"
+},
+{
+title:"Online Opportunities",
+description:"Explore this online opportunity and review all available information.",
+link:"YOUR_THIRD_AFFILIATE_LINK"
+}
+];
+
+function openOffer(index){
+document.getElementById("offerTitle").innerText=offers[index].title;
+document.getElementById("offerDescription").innerText=offers[index].description;
+document.getElementById("applyButton").href=offers[index].link;
+document.getElementById("offerModal").style.display="flex";
+}
+
+function closeOffer(){
+document.getElementById("offerModal").style.display="none";
+}
+
+window.onclick=function(event){
+if(event.target===document.getElementById("offerModal")){
+closeOffer();
+}
+};
+
+</script>
+
 </body>
 </html>
